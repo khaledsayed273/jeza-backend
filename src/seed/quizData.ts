@@ -1,12 +1,8 @@
-// ملف بيانات اختبار أنظمة العمل السعودية
-// المصدر: اختبارات أ. جزاء البقمي - مواكبة للموارد البشرية
-// تم التحقق من الإجابات الصحيحة وفق نظام العمل السعودي المحدث 1446/2025
-
 export interface QuizQuestion {
   id: number;
   question: string;
   options: string[];
-  correctAnswer: number; // 0-indexed
+  correctAnswer: number;
   explanation?: string;
   category: string;
 }
@@ -1424,10 +1420,8 @@ export const quizCategories: QuizCategory[] = [
   }
 ];
 
-// جميع الأسئلة في مصفوفة واحدة للاختيار العشوائي
 export const allQuestions: QuizQuestion[] = quizCategories.flatMap(cat => cat.questions);
 
-// الحصول على أسئلة عشوائية من فئة معينة أو من جميع الفئات
 export function getRandomQuestions(count: number = 5, categoryId?: string): QuizQuestion[] {
   const pool = categoryId 
     ? quizCategories.find(c => c.id === categoryId)?.questions || allQuestions
@@ -1437,7 +1431,6 @@ export function getRandomQuestions(count: number = 5, categoryId?: string): Quiz
   return shuffled.slice(0, Math.min(count, shuffled.length));
 }
 
-// الحصول على معلومات الفئة لسؤال معين
 export function getCategoryForQuestion(questionId: number): QuizCategory | undefined {
   return quizCategories.find(cat => cat.questions.some(q => q.id === questionId));
 }

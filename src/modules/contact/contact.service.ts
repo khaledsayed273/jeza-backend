@@ -57,7 +57,6 @@ export async function submitRequest(input: SubmitRequestInput) {
     await notifyOwner({ title, content });
   } catch (err) {
     console.error("[Contact] Failed to notify owner:", err);
-    // لا نُوقف العملية — نعيد نجاحاً للمستخدم دائماً
   }
 
   return { success: true };

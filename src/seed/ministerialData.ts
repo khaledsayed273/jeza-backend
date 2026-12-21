@@ -1,6 +1,3 @@
-// ملف البيانات الوزارية الشامل - مستخرج من القرارات الوزارية
-// آخر تحديث: 2026
-
 export interface Profession {
   name: string;
   code: string;

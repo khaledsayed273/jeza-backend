@@ -42,7 +42,6 @@ export async function createPlan(plan: {
     features: plan.features,
   });
   const id = Number(result.insertId);
-  // Insert translations
   await getDb().insert(translations).values({
     entityType: "subscription_plan",
     entityId: id,
@@ -77,7 +76,6 @@ export async function updatePlan(planId: number, data: Partial<{
       ...(priceYearly !== undefined ? { priceYearly: String(priceYearly) } : {}),
     }).where(eq(subscriptionPlans.id, planId));
   }
-  // Update translations
   if (nameAr !== undefined) {
     await getDb().insert(translations).values({
       entityType: "subscription_plan", entityId: planId, lang: "ar", field: "name", value: nameAr,

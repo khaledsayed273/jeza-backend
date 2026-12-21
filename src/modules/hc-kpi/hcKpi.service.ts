@@ -10,7 +10,6 @@ function getOwnerId(user: OwnerUser, sessionToken?: string): string {
   return "anon_default";
 }
 
-// ── Organizations ────────────────────────────────────────────────────────────
 export async function listOrganizations(user: OwnerUser, sessionToken?: string) {
   const ownerId = getOwnerId(user, sessionToken);
   const orgs = await repo.listOrganizations(ownerId);
@@ -63,7 +62,6 @@ export async function deleteOrganization(user: OwnerUser, sessionToken: string |
   return { success: true };
 }
 
-// ── Reports ──────────────────────────────────────────────────────────────────
 export async function listReports(user: OwnerUser, sessionToken: string | undefined, organizationId: number) {
   const ownerId = getOwnerId(user, sessionToken);
   const reports = await repo.listReports(organizationId, ownerId);
@@ -88,13 +86,11 @@ export async function getReport(user: OwnerUser, sessionToken: string | undefine
 
   const entries = await repo.listEntries(reportId);
 
-  // Attach translations to report
   const reportTrs = await repo.getTranslations("hc_report", report.id);
   const reportAr = reportTrs.ar ?? {};
   const reportEn = reportTrs.en ?? {};
   const enrichedReport = { ...report, titleAr: reportAr.title ?? reportAr.name ?? "", titleEn: reportEn.title ?? reportEn.name ?? "" };
 
-  // Attach translations to entries
   const entryTrMap = await repo.getTranslationsByEntityType("hc_kpi_entry");
   const entryById = new Map<number, typeof entryTrMap>();
   for (const t of entryTrMap) {
@@ -178,7 +174,6 @@ export async function deleteReport(user: OwnerUser, sessionToken: string | undef
   return { success: true };
 }
 
-// ── Entries ──────────────────────────────────────────────────────────────────
 export async function updateKpiEntry(input: {
   entryId: number;
   currentValue?: number | null;

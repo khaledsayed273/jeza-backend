@@ -6,9 +6,7 @@ import {
   employeeMarketData,
 } from "../db/schema";
 
-// ─────────────────────────────────────────────────────────────────────
-// Public site constants (consumed by siteNormalized.seed.ts)
-// ─────────────────────────────────────────────────────────────────────
+
 export const HOME_SERVICES = [
   { id: "training", path: "/training", titleAr: "قرارات التدريب الوزارية", titleEn: "Ministerial Training Decisions", subAr: "وزارة الموارد البشرية", subEn: "Ministry of HR", descAr: "قرارات التدريب الوزارية ومتطلبات التدريب التعاوني", descEn: "Ministerial training decisions and cooperative training requirements", badgeAr: null, badgeEn: null },
   { id: "platform", path: "/about", titleAr: "تعريف بخدمات المنصة", titleEn: "Platform Services", subAr: "منصة مواكبة", subEn: "Mawakaba Platform", descAr: "تعرّف على خدمات منصة مواكبة المتخصصة في الموارد البشرية", descEn: "Discover Mawakaba platform's specialized HR services", badgeAr: null, badgeEn: null },
@@ -108,7 +106,6 @@ export const EMPLOYEE_MARKET_DATA = [
 export async function seedHrEmployee(db: MySql2Database<any>) {
   console.log("  → Seeding normalized hrCost / leave / employeeMarket...");
 
-  // hr-cost
   await db.delete(hrCostItems);
   await db.delete(hrCostSections);
   for (const [si, sec] of HR_COST_SECTIONS.sections.entries()) {
@@ -121,13 +118,11 @@ export async function seedHrEmployee(db: MySql2Database<any>) {
     }
   }
 
-  // leave
   await db.delete(leaveTypes);
   await db.insert(leaveTypes).values(
     LEAVE_TYPES.map((l, i) => ({ value: l.value, labelAr: l.labelAr, labelEn: l.labelEn, sortOrder: i })),
   );
 
-  // employee-market
   await db.delete(employeeMarketData);
   await db.insert(employeeMarketData).values(
     EMPLOYEE_MARKET_DATA.map((e, i) => ({ title: e.title, sector: e.sector, min: e.min, avg: e.avg, max: e.max, sortOrder: i })),

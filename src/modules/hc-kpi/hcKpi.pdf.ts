@@ -3,7 +3,6 @@ import PDFDocument from "pdfkit";
 import { BadRequestError, NotFoundError } from "../../shared/errors";
 import * as repo from "./hcKpi.repository";
 
-// ── Color palette ──────────────────────────────────────────────────────────
 const COLORS = {
   primary: "#0E7490",
   primaryLight: "#CFFAFE",
@@ -78,18 +77,15 @@ export function registerHcKpiPdfRoute(app: FastifyInstance) {
     const entries = await repo.listEntries(reportId);
     const HC_CATEGORIES = await repo.listKpiCategoriesForPdf();
 
-    // Fetch translations
     const reportTr = await repo.getTranslations("hc_report", report.id);
     const orgTr = org ? await repo.getTranslations("hc_organization", org.id) : {};
 
-    // Fetch entry translations in batch
     const entryIds = entries.map(e => e.id);
     const entryTrMap: Record<number, Record<string, Record<string, string>>> = {};
     for (const id of entryIds) {
       entryTrMap[id] = await repo.getTranslations("hc_kpi_entry", id);
     }
 
-    // ── Generate PDF ──
     const doc = new PDFDocument({
       size: "A4",
       margin: 0,
@@ -103,10 +99,6 @@ export function registerHcKpiPdfRoute(app: FastifyInstance) {
     const PH = 841.89;
     const MARGIN = 30;
     const CONTENT_W = PW - MARGIN * 2;
-
-    // ════════════════════════════════════════
-    // PAGE 1 — Cover & Summary
-    // ════════════════════════════════════════
 
     doc.rect(0, 0, PW, PH).fill(COLORS.bg);
 
@@ -205,10 +197,6 @@ export function registerHcKpiPdfRoute(app: FastifyInstance) {
       doc.font("Helvetica").fontSize(7).fillColor(COLORS.dark)
         .text(lg.label, lx + 13, legendY + 14, { width: 130 });
     });
-
-    // ════════════════════════════════════════
-    // PAGES 2+ — KPI Detail Cards
-    // ════════════════════════════════════════
 
     const grouped = HC_CATEGORIES.map(cat => ({
       ...cat,
@@ -309,9 +297,6 @@ export function registerHcKpiPdfRoute(app: FastifyInstance) {
       }
     }
 
-    // ════════════════════════════════════════
-    // LAST PAGE — Footer / Branding
-    // ════════════════════════════════════════
     doc.addPage();
     doc.rect(0, 0, PW, PH).fill(COLORS.primary);
 

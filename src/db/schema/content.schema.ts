@@ -1,6 +1,5 @@
 import { int, mysqlTable, text, varchar } from "drizzle-orm/mysql-core";
 
-// ── Normalized module content (migrated out of site_content JSON) ──────────────
 
 export const employeeMarketData = mysqlTable("employee_market_data", {
   id: int("id").autoincrement().primaryKey(),

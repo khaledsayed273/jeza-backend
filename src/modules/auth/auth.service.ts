@@ -126,7 +126,6 @@ export async function authenticate(cookieHeader?: string): Promise<User | null> 
   return user ?? null;
 }
 
-// ── Business logic ─────────────────────────────────────────────────────────────
 export async function register(input: { email: string; password: string; name: string }) {
   const existing = await repo.getUserByEmail(input.email);
   if (existing) {
@@ -192,10 +191,10 @@ export async function logout(refreshToken?: string) {
 
 export async function forgotPassword(email: string) {
   const user = await repo.getUserByEmail(email);
-  if (!user) return; // avoid email enumeration
+  if (!user) return;
 
   const token = crypto.randomUUID().replace(/-/g, "") + crypto.randomUUID().replace(/-/g, "");
-  const expiresAt = new Date(Date.now() + 60 * 60 * 1000); // 1 hour
+  const expiresAt = new Date(Date.now() + 60 * 60 * 1000);
   await repo.setResetToken(email, token, expiresAt);
 
   console.log(`[Auth] Reset link for ${email}: ${ENV.isProduction ? "" : `/reset-password?token=${token}`}`);

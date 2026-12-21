@@ -1,7 +1,3 @@
-/**
- * HR KPI calculation helpers (pure logic, no static data).
- */
-
 export function calcTrafficLight(
   currentValue: number,
   targetValue: number,

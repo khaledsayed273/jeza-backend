@@ -1,15 +1,12 @@
 import { and, asc, desc, eq, inArray } from "drizzle-orm";
 import { getDb, hcKpiCategories, hcBuiltinIndicators, hcKpiEntries, hcOrganizations, hcReports, translations } from "../../db";
 
-// ── Translation helpers ─────────────────────────────────────────────────────
 
 async function upsertTranslations(entityType: string, entityId: number, fields: Record<string, string | undefined>) {
   const db = getDb();
   for (const [lang, value] of Object.entries(fields)) {
     if (!value) continue;
     const langCode = lang === "ar" ? "ar" : "en";
-    const fieldKey = Object.keys(fields).length === 2 && "ar" in fields && "en" in fields ? "name" : "name";
-    // Determine field name from lang key pattern
     let fieldName = "name";
     if (lang.startsWith("title")) fieldName = "title";
     else if (lang.startsWith("name")) fieldName = "name";
@@ -53,7 +50,6 @@ export async function getTranslationsByEntityIds(entityType: string, ids: number
     .where(and(eq(translations.entityType, entityType), inArray(translations.entityId, ids)));
 }
 
-// ── KPI Categories (for PDF layout) ───────────────────────────────────────────
 export async function listKpiCategoriesForPdf() {
   const db = getDb();
   const cats = await db.select().from(hcKpiCategories).orderBy(asc(hcKpiCategories.sortOrder));
@@ -73,7 +69,6 @@ export async function listKpiCategoriesForPdf() {
   }));
 }
 
-// ── Builtin Indicators (bulk, no N+1) ─────────────────────────────────────────
 export async function getBuiltinIndicatorsByKeys(keys: string[]) {
   const map = new Map<string, {
     key: string;
@@ -125,7 +120,6 @@ export async function getBuiltinIndicatorsByKeys(keys: string[]) {
   return map;
 }
 
-// ── Organizations ────────────────────────────────────────────────────────────
 export async function listOrganizations(ownerId: string) {
   return getDb()
     .select()
@@ -181,7 +175,6 @@ export async function deleteOrganization(id: number, ownerId: string) {
     .where(and(eq(hcOrganizations.id, id), eq(hcOrganizations.userId, ownerId)));
 }
 
-// ── Reports ──────────────────────────────────────────────────────────────────
 export async function listReports(organizationId: number, ownerId: string) {
   return getDb()
     .select()
@@ -244,7 +237,6 @@ export async function deleteReport(reportId: number, ownerId: string) {
     .where(and(eq(hcReports.id, reportId), eq(hcReports.userId, ownerId)));
 }
 
-// ── Entries ──────────────────────────────────────────────────────────────────
 export async function listEntries(reportId: number) {
   return getDb().select().from(hcKpiEntries).where(eq(hcKpiEntries.reportId, reportId)).orderBy(hcKpiEntries.category);
 }

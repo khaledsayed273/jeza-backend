@@ -1,6 +1,5 @@
 import { boolean, decimal, int, mysqlTable, text, varchar } from "drizzle-orm/mysql-core";
 
-// Calculator
 export const professionCategories = mysqlTable("profession_categories", {
   id: varchar("id", { length: 50 }).notNull().primaryKey(),
   label: text("label").notNull(),

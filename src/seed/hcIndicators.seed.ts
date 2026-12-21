@@ -429,10 +429,6 @@ const BUILTIN_INDICATORS = [
   },
 ];
 
-/**
- * Calculate traffic light status based on current vs target
- */
-
 
 async function tr(db: MySql2Database<any>, entityType: string, entityId: number, lang: string, field: string, value: string) {
   await db.insert(translations).values({ entityType, entityId, lang, field, value });

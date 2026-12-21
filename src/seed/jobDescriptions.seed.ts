@@ -27,7 +27,6 @@ const LEVEL_MAP: Record<string, string> = {
   "فني": "technical",
 };
 
-// Compact job data: [id, titleAr, titleEn, deptCode, levelAr, summary, experience, education, responsibilities[], qualifications[], skills[]]
 const JOB_DATA: Array<{
   id: string; titleAr: string; titleEn: string; dept: string; level: string;
   summary: string; responsibilities: string[]; qualifications: string[]; skills: string[];
@@ -246,7 +245,6 @@ const JOB_DATA: Array<{
 export async function seedJobDescriptions(db: MySql2Database<any>) {
   console.log("💼 Seeding job descriptions...");
 
-  // idempotent: clear owned rows before re-inserting
   await db.delete(translations).where(
     inArray(translations.entityType, ["department", "job_description"]),
   );

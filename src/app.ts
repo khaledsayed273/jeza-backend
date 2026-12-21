@@ -46,8 +46,6 @@ export function buildApp(): FastifyInstance {
     crossOriginEmbedderPolicy: false,
   });
 
-  // Restrict CORS in production via CORS_ORIGIN (comma-separated).
-  // Defaults to reflecting the request origin (with credentials).
   const corsOrigins = process.env.CORS_ORIGIN?.split(",")
     .map((o) => o.trim())
     .filter(Boolean);
@@ -62,7 +60,6 @@ export function buildApp(): FastifyInstance {
 
   app.register(rateLimit, { global: false });
 
-  // Ensure the uploads directory exists (fresh containers/volumes).
   mkdirSync(path.join(process.cwd(), "uploads"), { recursive: true });
 
   app.register(fastifyStatic, {
@@ -77,7 +74,6 @@ export function buildApp(): FastifyInstance {
     },
   });
 
-  // ── Modules ────────────────────────────────────────────────────────────────
   app.register(registerSystemRoutes);
   app.register(registerAuthRoutes);
   app.register(registerContactRoutes);
@@ -105,7 +101,6 @@ export function buildApp(): FastifyInstance {
   app.register(registerContentAdminRoutes);
   app.register(registerUploadRoutes);
 
-  // ── Error handling ─────────────────────────────────────────────────────────
   app.setErrorHandler((error, _request, reply) => {
     if (error instanceof HttpError) {
       return reply.status(error.statusCode).send({ error: error.message });

@@ -6,7 +6,6 @@ import {
   policyCategories, policies, declarations, translations,
 } from "../db/schema";
 
-// ─── HR Explainers ──────────────────────────────────────────────────────────
 
 const hrCatData = [
   { id: "all" as const,           labelAr: "الكل",                  labelEn: "All",              color: "oklch(0.55 0.22 290)", icon: "⊞" },
@@ -72,7 +71,6 @@ const hrImgData = [
   { id: "img-26",  titleAr: "حساب مكافأة نهاية الخدمة بالأيام",               url: "/uploads/FF32A682-19AE-486D-B426-6CE19A70F028_a8843f51.png" },
 ];
 
-// ─── Updates ─────────────────────────────────────────────────────────────────
 
 const updateSrcData = [
   {
@@ -167,7 +165,6 @@ const updateSrcData = [
   },
 ];
 
-// ─── Templates ───────────────────────────────────────────────────────────────
 
 const templateFileUrls = {
   file1: "/uploads/hr-forms-20_c3160123.xlsx",
@@ -245,7 +242,6 @@ const tmplCatIcons: Record<string, string> = {
   "إنهاء خدمة": "🚪",
 };
 
-// ─── Policies ────────────────────────────────────────────────────────────────
 
 const policyData = [
   {

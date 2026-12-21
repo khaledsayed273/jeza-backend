@@ -7,11 +7,6 @@ import {
   jobBenchmarks,
 } from "../db/schema";
 
-// ─────────────────────────────────────────────────────────────────────
-// Data copied from:
-//   - TrainingPage.tsx (trainingDecisions, trainingSectors, disclosurePoints)
-//   - TurnoverRatePage.tsx (sectorBenchmarks, jobBenchmarks)
-// ─────────────────────────────────────────────────────────────────────
 
 const TRAINING_DECISIONS = [
   {
@@ -119,8 +114,6 @@ const JOB_BENCHMARKS = {
   driver:       { ar: "السائقون والنقل",          en: "Drivers & Transport",    annual: 38 },
   other_job:    { ar: "وظيفة أخرى",             en: "Other",                  annual: 20 },
 };
-
-// ─────────────────────────────────────────────────────────────────────
 
 export async function seedTrainingTurnover(db: MySql2Database<any>) {
   console.log("  → Seeding normalized training / turnover tables...");

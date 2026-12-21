@@ -6,12 +6,8 @@ import {
   activities2026 as activities2026Table,
 } from "../db/schema";
 
-// ─────────────────────────────────────────────────────────────────────
-// Data copied from client/src/pages/CalculatorPage.tsx
-// ─────────────────────────────────────────────────────────────────────
 
 const professionCategories = [
-  // ═══ مهن الصحة ═══
   { id: "dental", label: "مهن طب الأسنان", required: 55, note: "قرار 103107 بتاريخ 26/01/2025 - المرحلة الثانية 55% من 27/01/2026 - المنشآت ذات 3 موظفين فأكثر", examples: "طبيب أسنان عام، طبيب تقويم أسنان، طبيب علاج لبي، طبيب أسنان أطفال", minWage: "9,000 ريال", jobs: [
     { name: "طبيب أسنان عام", minWage: 9000 },
     { name: "طبيب تقويم أسنان", minWage: 9000 },
@@ -55,7 +51,6 @@ const professionCategories = [
     { name: "أخصائي قياس نظر", minWage: 5500 },
     { name: "مدير محل بصريات", minWage: 5500 },
   ] },
-  // ═══ مهن الهندسة والتقنية ═══
   { id: "engineering", label: "المهن الهندسية", required: 30, note: "قرار 93483 بتاريخ 31/12/2025 - المنشآت ذات 5 موظفين فأكثر", examples: "مهندس مدني، مهندس معماري، مهندس كهربائي، مهندس ميكانيكي", minWage: "8,000 ريال", jobs: [
     { name: "مهندس معماري", minWage: 8000 },
     { name: "مهندس مدني", minWage: 8000 },
@@ -96,7 +91,6 @@ const professionCategories = [
     { name: "منسق مشاريع", minWage: 6000 },
     { name: "مخطط مشاريع", minWage: 6000 },
   ] },
-  // ═══ مهن المبيعات والتسويق ═══
   { id: "marketing", label: "مهن التسويق", required: 60, note: "قرار 101319 بتاريخ 19/01/2026 - المنشآت ذات 3 موظفين فأكثر", examples: "مدير تسويق، مصمم جرافيك، أخصائي علاقات عامة، مصور فوتوغرافي", minWage: "5,500 ريال", jobs: [
     { name: "مدير تسويق", minWage: 5500 },
     { name: "مصمم جرافيك", minWage: 5500 },
@@ -129,7 +123,6 @@ const professionCategories = [
     { name: "بائع عطور ومستحضرات", minWage: 4000 },
     { name: "بائع مجوهرات", minWage: 4000 },
   ] },
-  // ═══ مهن الإدارة والمالية ═══
   { id: "accounting", label: "المهن المحاسبية (5 فأكثر)", required: 40, note: "قرار 103108 بتاريخ 26/01/2025 - تدريجي: 40% (2025) ← 50% (2026) ← 60% (2027) ← 70% (2028)", examples: "محاسب، مدير مالي، مراجع حسابات، أخصائي ضرائب، محلل مالي", minWage: "5,500 ريال", jobs: [
     { name: "محاسب", minWage: 5500 },
     { name: "مدير مالي", minWage: 5500 },
@@ -280,14 +273,10 @@ const professionCategories = [
     { name: "مرشد طلابي", minWage: 5000 },
     { name: "وكيل مدرسة", minWage: 5000 },
   ] },
-  // ═══ عام ═══
   { id: "general", label: "عام (نطاقات المطور)", required: null, note: "يُحسب وفق حجم المنشأة ونشاطها في نطاقات المطور 2026", examples: "جميع المهن الأخرى غير المشمولة بقرار توطين محدد", minWage: null },
 ];
 
-// جدول الأنشطة الاقتصادية من دليل نطاقات المطور 2026
-// القيم الثابتة من الدليل الإجرائي لبرنامج نطاقات المطور 2026 (قرار 182495)
-// المعادلة: ص = م × ln(س) + ث  حيث س = إجمالي الموظفين (ln = اللوغاريتم الطبيعي)
-// القيم المستخدمة هي قيم عام 2026 - متطابقة مع حاسبة الوزارة الرسمية
+
 const ACTIVITIES_2026 = [
   // النشاط 1: الإنتاج الزراعي والحيواني
   { name: "الإنتاج الزراعي والحيواني", m: { low: 0.19, mid: 0.58, high: 0.58, plat: 0.58 }, th: { low: 4.38, mid: 5.13, high: 9.38, plat: 14.38 } },
@@ -375,12 +364,10 @@ const ACTIVITIES_2026 = [
   { name: "الكيانات المجمعة", m: { low: 2.23, mid: 2.23, high: 2.23, plat: 2.23 }, th: { low: 10.99, mid: 22.40, high: 33.81, plat: 44.00 } },
 ];
 
-// ─────────────────────────────────────────────────────────────────────
 
 export async function seedProfessionsActivities(db: MySql2Database<any>) {
   console.log("  → Seeding normalized professionCategories / activities2026...");
 
-  // profession categories
   await db.delete(professionCategoryPhases);
   await db.delete(professionCategoryJobs);
   await db.delete(professionCategoriesTable);
@@ -406,7 +393,6 @@ export async function seedProfessionsActivities(db: MySql2Database<any>) {
     }
   }
 
-  // activities 2026
   await db.delete(activities2026Table);
   await db.insert(activities2026Table).values(
     ACTIVITIES_2026.map((a, i) => ({

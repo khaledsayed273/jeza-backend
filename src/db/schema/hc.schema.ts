@@ -1,6 +1,5 @@
 import { decimal, int, mysqlEnum, mysqlTable, text, timestamp, varchar } from "drizzle-orm/mysql-core";
 
-// ── HC KPI Categories ───────────────────────────────────────────────────────
 
 export const hcKpiCategories = mysqlTable("hc_kpi_categories", {
   id: int("id").autoincrement().primaryKey(),
@@ -13,7 +12,6 @@ export const hcKpiCategories = mysqlTable("hc_kpi_categories", {
 export type HcKpiCategory = typeof hcKpiCategories.$inferSelect;
 export type InsertHcKpiCategory = typeof hcKpiCategories.$inferInsert;
 
-// ── HC Built-in Indicators ──────────────────────────────────────────────────
 
 export const hcBuiltinIndicators = mysqlTable("hc_builtin_indicators", {
   id: int("id").autoincrement().primaryKey(),
@@ -27,7 +25,6 @@ export const hcBuiltinIndicators = mysqlTable("hc_builtin_indicators", {
 export type HcBuiltinIndicator = typeof hcBuiltinIndicators.$inferSelect;
 export type InsertHcBuiltinIndicator = typeof hcBuiltinIndicators.$inferInsert;
 
-// ── HC Organizations ────────────────────────────────────────────────────────
 
 export const hcOrganizations = mysqlTable("hc_organizations", {
   id: int("id").autoincrement().primaryKey(),
@@ -41,7 +38,6 @@ export const hcOrganizations = mysqlTable("hc_organizations", {
 export type HcOrganization = typeof hcOrganizations.$inferSelect;
 export type InsertHcOrganization = typeof hcOrganizations.$inferInsert;
 
-// ── HC Reports ──────────────────────────────────────────────────────────────
 
 export const hcReports = mysqlTable("hc_reports", {
   id: int("id").autoincrement().primaryKey(),
@@ -59,7 +55,6 @@ export const hcReports = mysqlTable("hc_reports", {
 export type HcReport = typeof hcReports.$inferSelect;
 export type InsertHcReport = typeof hcReports.$inferInsert;
 
-// ── HC KPI Entries ──────────────────────────────────────────────────────────
 
 export const hcKpiEntries = mysqlTable("hc_kpi_entries", {
   id: int("id").autoincrement().primaryKey(),

@@ -9,12 +9,6 @@ import {
   nationalityRulesSizeThresholds,
 } from "../db/schema";
 
-// ─────────────────────────────────────────────────────────────────────
-// Data copied from:
-//   - EmployeeCostPage.tsx, PayrollPage.tsx (GOSI Rates)
-//   - EndOfServicePage.tsx (Termination Rules)
-//   - NationalityRatioPage.tsx (Nationality Rules)
-// ─────────────────────────────────────────────────────────────────────
 
 const GOSI_RATES = {
   rates: {
@@ -89,12 +83,10 @@ const NATIONALITY_RULES = {
   },
 };
 
-// ─────────────────────────────────────────────────────────────────────
 
 export async function seedCalculator(db: MySql2Database<any>) {
   console.log("  → Seeding normalized calculator tables...");
 
-  // gosi rates
   await db.delete(gosiRateMeta);
   await db.delete(gosiRateYears);
   await db.insert(gosiRateYears).values(
@@ -114,7 +106,6 @@ export async function seedCalculator(db: MySql2Database<any>) {
     { key: "ihtarMihaniRate", value: String(GOSI_RATES.ihtarMihaniRate) },
   ]);
 
-  // termination rules
   await db.delete(terminationNoEntitlement);
   await db.delete(terminationGroupLabels);
   await db.delete(terminationOptions);
@@ -128,7 +119,6 @@ export async function seedCalculator(db: MySql2Database<any>) {
     TERMINATION_RULES.noEntitlementReasons.map((r) => ({ reason: r })),
   );
 
-  // nationality rules
   await db.delete(nationalityRulesSizeThresholds);
   await db.delete(nationalityRulesNationalities);
   await db.insert(nationalityRulesNationalities).values(

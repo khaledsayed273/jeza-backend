@@ -10,7 +10,6 @@ async function tr(db: MySql2Database<any>, entityType: string, entityId: number,
 export async function seedQuiz(db: MySql2Database<any>) {
   console.log("❓ Seeding quiz data...");
 
-  // idempotent: clear owned rows before re-inserting
   await db.delete(translations).where(
     inArray(translations.entityType, ["quiz_category", "quiz_question"]),
   );

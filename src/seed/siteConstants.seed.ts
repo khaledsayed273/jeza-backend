@@ -1,6 +1,3 @@
-// Shared public-site constants formerly kept in siteContentGroupB.seed.ts.
-// Consumed by site.seed.ts (seedSite).
-
 export const RESOURCES_DECISIONS: Record<string, Array<{ title: string; badge: string; desc: string; date: string; href: string }>> = {
   "2026": [
     {
